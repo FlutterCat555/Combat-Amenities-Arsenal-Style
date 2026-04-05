@@ -4,7 +4,6 @@ import eu.midnightdust.lib.config.MidnightConfig;
 
 public class CAConfig extends MidnightConfig {
     private static final String BACK = "back";
-    private static final String BELT = "belt";
     private static final String SLOTS = "slots";
     private static final String TWEAKS = "tweaks";
 
@@ -21,18 +20,6 @@ public class CAConfig extends MidnightConfig {
     @Entry(category = BACK, name = "Flip Back Slot Display") @Client
     public static boolean flipBackslotDisplay = false;
 
-    @SuppressWarnings("unused") @Comment(category = BELT, centered = true, name = "Belt Slot Options")
-    public static Comment beltConfig;
-    @SuppressWarnings("unused") @Entry(category = BELT, name = "Enable Belt Slot - Doesn't Work") @Server
-    public static boolean enableBeltslot = true;
-    @Entry(category = BELT, name = "Belt Slot HUD X", isSlider = true, min = -335, max = 72) @Client
-    public static int beltslotX = 0;
-    @Entry(category = BELT, name = "Belt Slot HUD Y", isSlider = true, min = 0, max = 227) @Client
-    public static int beltslotY = 0;
-    @Entry(category = BELT, name = "Belt Slot Enchantment Particles Enabled") @Client
-    public static boolean beltslotParticles = true;
-    @Entry(category = BELT, name = "Flip Belt Slot Display") @Client
-    public static boolean flipBeltslotDisplay = false;
 
     @SuppressWarnings("unused") @Comment(category = SLOTS, centered = true, name = "General Slots Options")
     public static Comment slotsConfig;
