@@ -43,7 +43,7 @@ public class CombatAmenities implements ModInitializer {
 	public static final Set<String> TRIDENT_ENCHANTMENTS = Set.of(
 			"Enchantment Loyalty"
 	);
-
+    //hi github please fix yourself
 	public static Identifier id(String string) {
 		return Identifier.fromNamespaceAndPath(MOD_ID, string);
 	}
