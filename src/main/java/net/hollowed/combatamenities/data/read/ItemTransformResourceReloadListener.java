@@ -50,11 +50,17 @@ public class ItemTransformResourceReloadListener implements ResourceManagerReloa
                                 TagKey<Item> tag = TagKey.create(BuiltInRegistries.ITEM.key(), tagId);
 
                                 BuiltInRegistries.ITEM.forEach(item -> {
-                                    Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
-                                    if (item.getDefaultInstance().getItemHolder().is(tag)) {
+                                    if (BuiltInRegistries.ITEM.wrapAsHolder(item).is(tag)) {
+                                        Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
                                         transforms.putIfAbsent(itemId, data);
                                     }
                                 });
+//                                BuiltInRegistries.ITEM.forEach(item -> {
+//                                    Identifier itemId = BuiltInRegistries.ITEM.getKey(item);
+//                                    if (item.getDefaultInstance().getItemHolder().is(tag)) {
+//                                        transforms.putIfAbsent(itemId, data);
+//                                    }
+//                                });
                             } else {
                                 transforms.put(Identifier.parse(data.item()), data);
                             }

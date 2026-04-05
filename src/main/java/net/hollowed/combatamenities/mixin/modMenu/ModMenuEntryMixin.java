@@ -6,7 +6,7 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.hollowed.combatamenities.CombatAmenities;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
@@ -31,8 +31,8 @@ public abstract class ModMenuEntryMixin extends Screen {
         super(title);
     }
 
-    @Inject(method = "render", at = @At("TAIL"))
-    public void render(GuiGraphics drawContext, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    public void render(GuiGraphicsExtractor drawContext, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         ModListEntry selectedEntry = this.selected;
         if (selectedEntry != null) {
             Mod mod = selectedEntry.getMod();
@@ -49,7 +49,7 @@ public abstract class ModMenuEntryMixin extends Screen {
             int nameColor = 0xFF33ebcb;
 
             if ("combatamenities".equals(mod.getId())) {
-                drawContext.drawString(this.font, Language.getInstance().getVisualOrder(trimmedName), x + imageOffset, 49, nameColor, true);
+                drawContext.text(this.font, Language.getInstance().getVisualOrder(trimmedName), x + imageOffset, 49, nameColor, true);
                 drawContext.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(CombatAmenities.MOD_ID, "ca_small_icon.png"), this.rightPaneX + imageOffset + 82, 45, 0, 0, 16, 16, 16, 16);
             }
         }

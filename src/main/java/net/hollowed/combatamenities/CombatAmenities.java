@@ -69,15 +69,15 @@ public class CombatAmenities implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(server -> TickDelayScheduler.tick());
 
 		// Json stuff
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(id("back_transforms"), new BackTransformResourceReloadListener());
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(id("belt_transforms"), new BeltTransformResourceReloadListener());
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloader(id("item_transforms"), new ItemTransformResourceReloadListener());
+		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("back_transforms"), new BackTransformResourceReloadListener());
+		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("belt_transforms"), new BeltTransformResourceReloadListener());
+		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("item_transforms"), new ItemTransformResourceReloadListener());
 
-		PayloadTypeRegistry.playC2S().register(BackslotPacketPayload.ID, BackslotPacketPayload.CODEC);
-		PayloadTypeRegistry.playC2S().register(BeltslotPacketPayload.ID, BeltslotPacketPayload.CODEC);
-		PayloadTypeRegistry.playC2S().register(SlotCreativeClientPacketPayload.ID, SlotCreativeClientPacketPayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(SlotClientPacketPayload.ID, SlotClientPacketPayload.CODEC);
-		PayloadTypeRegistry.playS2C().register(SoundPacketPayload.ID, SoundPacketPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(BackslotPacketPayload.ID, BackslotPacketPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(BeltslotPacketPayload.ID, BeltslotPacketPayload.CODEC);
+		PayloadTypeRegistry.serverboundPlay().register(SlotCreativeClientPacketPayload.ID, SlotCreativeClientPacketPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(SlotClientPacketPayload.ID, SlotClientPacketPayload.CODEC);
+		PayloadTypeRegistry.clientboundPlay().register(SoundPacketPayload.ID, SoundPacketPayload.CODEC);
 
         BackSlotServerPacket.registerServerPacket();
 		BeltSlotServerPacket.registerServerPacket();

@@ -1,6 +1,7 @@
 package net.hollowed.combatamenities.data.gen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.hollowed.combatamenities.data.read.BeltTransformData;
 import net.minecraft.core.HolderLookup;
@@ -13,9 +14,12 @@ import java.util.function.BiConsumer;
 
 @SuppressWarnings("unused")
 public abstract class BeltTransformProvider extends FabricCodecDataProvider<BeltTransformData> {
-    protected BeltTransformProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(dataOutput, registriesFuture, PackOutput.Target.RESOURCE_PACK, "beltslot_transforms", BeltTransformData.CODEC);
+    protected BeltTransformProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture, PackOutput.Target target, String directoryName, Codec<BeltTransformData> codec) {
+        super(packOutput, registriesFuture, target, directoryName, codec);
     }
+//    protected BeltTransformProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+//        super(dataOutput, registriesFuture, PackOutput.Target.RESOURCE_PACK, "beltslot_transforms", BeltTransformData.CODEC);
+//    }
 
     @Override
     protected void configure(@NotNull BiConsumer<Identifier, BeltTransformData> consumer, HolderLookup.@NotNull Provider provider) {

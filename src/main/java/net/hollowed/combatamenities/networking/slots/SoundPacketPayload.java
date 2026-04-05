@@ -16,12 +16,14 @@ public record SoundPacketPayload(int soundId, Vec3 pos, boolean swap, float volu
     public static final StreamCodec<RegistryFriendlyByteBuf, SoundPacketPayload> CODEC = StreamCodec.ofMember(SoundPacketPayload::write, SoundPacketPayload::new);
 
     public SoundPacketPayload(RegistryFriendlyByteBuf buf) {
-        this(buf.readInt(), buf.readVec3(), buf.readBoolean(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readBoolean() ? ItemStack.EMPTY : ItemStack.STREAM_CODEC.decode(buf));
+        this(buf.readInt(), new Vec3(buf.readDouble(), buf.readDouble(), buf.readDouble()), buf.readBoolean(), buf.readFloat(), buf.readFloat(), buf.readInt(), buf.readBoolean() ? ItemStack.EMPTY : ItemStack.STREAM_CODEC.decode(buf));
     }
 
     public void write(RegistryFriendlyByteBuf buf) {
         buf.writeInt(soundId);
-        buf.writeVec3(pos);
+        buf.writeDouble(pos.x);
+        buf.writeDouble(pos.y);
+        buf.writeDouble(pos.z);
         buf.writeBoolean(swap);
         buf.writeFloat(volume);
         buf.writeFloat(pitch);
@@ -31,7 +33,6 @@ public record SoundPacketPayload(int soundId, Vec3 pos, boolean swap, float volu
             ItemStack.STREAM_CODEC.encode(buf, stack);
         }
     }
-
     @Override
     public @NotNull Type<? extends @NotNull CustomPacketPayload> type() {
         return ID;

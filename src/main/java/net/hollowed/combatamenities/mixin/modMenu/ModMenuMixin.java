@@ -8,7 +8,7 @@ import net.fabricmc.api.Environment;
 import net.hollowed.combatamenities.CombatAmenities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.locale.Language;
@@ -40,7 +40,7 @@ public abstract class ModMenuMixin extends ObjectSelectionList.Entry<@NotNull Mo
             at = @At("TAIL")
     )
     private void modifyModNameColor(
-            GuiGraphics drawContext, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci
+            GuiGraphicsExtractor drawContext, int mouseX, int mouseY, boolean hovered, float delta, CallbackInfo ci
     ) {
         int x = this.getX() + this.getXOffset();
         int y = this.getContentY() + this.getYOffset();
@@ -61,7 +61,7 @@ public abstract class ModMenuMixin extends ObjectSelectionList.Entry<@NotNull Mo
         }
 
         if ("combatamenities".equals(modId)) {
-            drawContext.drawString(font, Language.getInstance().getVisualOrder(trimmedName), x + iconSize + 3, y + 1, nameColor);
+            drawContext.text(font, Language.getInstance().getVisualOrder(trimmedName), x + iconSize + 3, y + 1, nameColor);
             drawContext.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(CombatAmenities.MOD_ID, "ca_small_icon.png"), x + iconSize + 85, y - 3, 0, 0, 16, 16, 16, 16);
             drawContext.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(CombatAmenities.MOD_ID, "ca_line.png"), x + iconSize + 3, y + 31, 0, 0, 76, 1, 76, 1);
             drawContext.blit(RenderPipelines.GUI_TEXTURED, Identifier.fromNamespaceAndPath(CombatAmenities.MOD_ID, "h.png"), rowWidth - 2, y, 0, 0, 16, 16, 16, 16);

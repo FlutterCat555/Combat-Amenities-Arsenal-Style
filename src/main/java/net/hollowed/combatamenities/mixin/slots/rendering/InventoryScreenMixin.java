@@ -1,6 +1,6 @@
 package net.hollowed.combatamenities.mixin.slots.rendering;
 
-import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
@@ -26,8 +26,8 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<@Not
         super(handler, recipeBook, inventory, title);
     }
 
-    @Inject(method = "renderBg", at = @At("TAIL"))
-    public void render(GuiGraphics context, float delta, int mouseX, int mouseY, CallbackInfo ci) {
+    @Inject(method = "extractBackground", at = @At("TAIL"))
+    public void render(final GuiGraphicsExtractor context, final int mouseX, final int mouseY, final float a, CallbackInfo ci) {
         context.blit(
                 RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
                 SLOT_TEXTURE,

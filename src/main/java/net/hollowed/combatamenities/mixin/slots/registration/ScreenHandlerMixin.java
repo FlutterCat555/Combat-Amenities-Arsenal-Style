@@ -11,7 +11,8 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
@@ -29,9 +30,9 @@ public abstract class ScreenHandlerMixin {
     @Shadow @Final public NonNullList<Slot> slots;
 
     @Inject(method = "doClick", at = @At("HEAD"))
-    private void internalOnSlotClick(int slotIndex, int button, ClickType actionType, Player player, CallbackInfo ci) {
+    private void internalOnSlotClick(int slotIndex, int button, ContainerInput actionType, Player player, CallbackInfo ci) {
         Inventory playerInventory = player.getInventory();
-        if (actionType == ClickType.SWAP && (button == 41 || button == 42)) {
+        if (actionType == ContainerInput.SWAP && (button == 41 || button == 42)) {
             if (button == 41 && slotIndex == 46 || button == 42 && slotIndex == 47) return;
             ItemStack itemStack5 = playerInventory.getItem(button);
             Slot slot = this.slots.get(slotIndex);

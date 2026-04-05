@@ -1,6 +1,7 @@
 package net.hollowed.combatamenities.data.gen;
 
-import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.hollowed.combatamenities.data.read.ItemTransformData;
 import net.minecraft.core.HolderLookup;
@@ -13,9 +14,12 @@ import java.util.function.BiConsumer;
 
 @SuppressWarnings("unused")
 public abstract class ItemTransformProvider extends FabricCodecDataProvider<ItemTransformData> {
-    protected ItemTransformProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
-        super(dataOutput, registriesFuture, PackOutput.Target.RESOURCE_PACK, "item_transforms", ItemTransformData.CODEC);
+    protected ItemTransformProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture, PackOutput.Target target, String directoryName, Codec<ItemTransformData> codec) {
+        super(packOutput, registriesFuture, target, directoryName, codec);
     }
+//    protected ItemTransformProvider(FabricDataOutput dataOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+//        super(dataOutput, registriesFuture, PackOutput.Target.RESOURCE_PACK, "item_transforms", ItemTransformData.CODEC);
+//    }
 
     @Override
     protected void configure(@NotNull BiConsumer<Identifier, ItemTransformData> consumer, HolderLookup.@NotNull Provider provider) {

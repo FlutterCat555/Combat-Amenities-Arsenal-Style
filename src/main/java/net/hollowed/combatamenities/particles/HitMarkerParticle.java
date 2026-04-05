@@ -22,7 +22,7 @@ public class HitMarkerParticle extends SingleQuadParticle {
 	}
 
 	@Override
-	public int getLightColor(float tint) {
+	public int getLightCoords(float tint) {
 		return 15728880;
 	}
 
