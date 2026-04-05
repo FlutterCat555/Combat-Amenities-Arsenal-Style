@@ -4,8 +4,7 @@ import net.minecraft.util.StringRepresentable;
 import org.jetbrains.annotations.NotNull;
 
 public enum ExtraSlots implements StringRepresentable {
-    BACKSLOT(Type.HUMANOID_ARMOR, 0, 0, "backslot"),
-    BELTSLOT(Type.HUMANOID_ARMOR, 1, 1, "beltslot");
+    BACKSLOT(Type.HUMANOID_ARMOR, 0, 0, "backslot");
 
     public static final StringRepresentable.EnumCodec<@NotNull ExtraSlots> CODEC = StringRepresentable.fromEnum(ExtraSlots::values);
     private final Type type;

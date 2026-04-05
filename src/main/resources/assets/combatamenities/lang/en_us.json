@@ -1,14 +1,12 @@
 {
   "key.category.combatamenities.all": "Combat Amenities",
   "key.combatamenities.backslot": "Backslot Switch",
-  "key.combatamenities.beltslot": "Belt Slot Switch",
   "subtitles.combatamenities.sword_unsheath": "Weapon Unsheathes",
   "gamerule.keepBackSlotItem": "Keep Back Slot Item on Death",
 
   "death.attack.cleaved": "%s was cut in half by %s",
 
   "combatamenities.midnightconfig.category.back": "Back Slot",
-  "combatamenities.midnightconfig.category.belt": "Belt Slot",
   "combatamenities.midnightconfig.category.slots": "Both Slots",
   "combatamenities.midnightconfig.category.tweaks": "Tweaks"
 }

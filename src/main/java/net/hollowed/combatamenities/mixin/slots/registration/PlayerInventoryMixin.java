@@ -31,9 +31,7 @@ public abstract class PlayerInventoryMixin implements Container {
     private static final Int2ObjectMap<ExtraSlots> EXTRA_SLOTS = new Int2ObjectArrayMap<>(
             Map.of(
                     ExtraSlots.BACKSLOT.getOffsetEntitySlotId(41),
-                    ExtraSlots.BACKSLOT,
-                    ExtraSlots.BELTSLOT.getOffsetEntitySlotId(41),
-                    ExtraSlots.BELTSLOT
+                    ExtraSlots.BACKSLOT
             )
     );
 

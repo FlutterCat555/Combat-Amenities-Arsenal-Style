@@ -11,7 +11,6 @@ public class CAKeyBindings {
     public static KeyMapping.Category CA = KeyMapping.Category.register(CombatAmenities.id("all"));
 
     public static KeyMapping backSlotBinding;
-    public static KeyMapping beltSlotBinding;
 
     public static void initialize() {
         registerKeyBindings();
@@ -22,12 +21,6 @@ public class CAKeyBindings {
                 "key.combatamenities.backslot",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                CA
-        ));
-        beltSlotBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
-                "key.combatamenities.beltslot",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_V,
                 CA
         ));
     }

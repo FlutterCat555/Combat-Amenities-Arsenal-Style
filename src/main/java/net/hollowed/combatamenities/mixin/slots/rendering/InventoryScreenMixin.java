@@ -34,11 +34,5 @@ public abstract class InventoryScreenMixin extends AbstractRecipeBookScreen<@Not
                 this.leftPos + 76, this.topPos + 7,
                 0, 0, 18, 18, 18, 18
         );
-        context.blit(
-                RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
-                SLOT_TEXTURE,
-                this.leftPos + 76, this.topPos + 25,
-                0, 0, 18, 18, 18, 18
-        );
     }
 }

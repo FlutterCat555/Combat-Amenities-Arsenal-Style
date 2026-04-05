@@ -20,9 +20,8 @@ public class EntityMixin {
     private void onPlayStepSound(BlockPos pos, BlockState state, CallbackInfo ci) {
         if ((Object) this instanceof Player player) {
             ItemStack backSlotItem = player.getInventory().getItem(41);
-            ItemStack beltSlotItem = player.getInventory().getItem(42);
 
-            if ((!backSlotItem.isEmpty() && !(backSlotItem.getItem() instanceof BlockItem)) || (!beltSlotItem.isEmpty() && !(beltSlotItem.getItem() instanceof BlockItem))) {
+            if ((!backSlotItem.isEmpty() && !(backSlotItem.getItem() instanceof BlockItem))) {
                 if (player instanceof ServerPlayer serverPlayer) {
                     for (ServerPlayer serverPlayerTemp : serverPlayer.level().players()) {
                         ServerPlayNetworking.send(serverPlayerTemp, new SoundPacketPayload(1, player.position(), false, 0.15F, 1.2F, 0, ItemStack.EMPTY));

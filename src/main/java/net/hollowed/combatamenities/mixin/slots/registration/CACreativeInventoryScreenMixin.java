@@ -72,12 +72,6 @@ public abstract class CACreativeInventoryScreenMixin extends AbstractContainerSc
                     this.leftPos + 126, this.topPos + 19,
                     0, 0, 18, 18, 18, 18
             );
-            context.blit(
-                    RenderPipelines.GUI_OPAQUE_TEXTURED_BACKGROUND,
-                    SLOT_TEXTURE,
-                    this.leftPos + 144, this.topPos + 19,
-                    0, 0, 18, 18, 18, 18
-            );
         }
     }
 
@@ -89,9 +83,6 @@ public abstract class CACreativeInventoryScreenMixin extends AbstractContainerSc
             for (int i = 0; i < this.menu.slots.size(); ++i) {
                 if (i == 46) {
                     ClientPlayNetworking.send(new SlotCreativeClientPacketPayload(41, this.menu.slots.get(i).getItem()));
-                }
-                if (i == 47) {
-                    ClientPlayNetworking.send(new SlotCreativeClientPacketPayload(42, this.menu.slots.get(i).getItem()));
                 }
             }
         }

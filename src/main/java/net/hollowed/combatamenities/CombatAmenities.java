@@ -14,13 +14,10 @@ import net.hollowed.combatamenities.networking.slots.SlotCreativeClientPacketPay
 import net.hollowed.combatamenities.networking.slots.SoundPacketPayload;
 import net.hollowed.combatamenities.networking.slots.back.BackSlotServerPacket;
 import net.hollowed.combatamenities.networking.slots.back.BackslotPacketPayload;
-import net.hollowed.combatamenities.networking.slots.belt.BeltSlotServerPacket;
-import net.hollowed.combatamenities.networking.slots.belt.BeltslotPacketPayload;
 import net.hollowed.combatamenities.index.CAParticles;
 import net.hollowed.combatamenities.index.CASounds;
 import net.hollowed.combatamenities.util.delay.TickDelayScheduler;
 import net.hollowed.combatamenities.util.items.CAComponents;
-import net.hollowed.combatamenities.data.read.BeltTransformResourceReloadListener;
 import net.hollowed.combatamenities.data.read.BackTransformResourceReloadListener;
 import net.hollowed.combatamenities.data.read.ItemTransformResourceReloadListener;
 import net.minecraft.client.Camera;
@@ -70,17 +67,14 @@ public class CombatAmenities implements ModInitializer {
 
 		// Json stuff
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("back_transforms"), new BackTransformResourceReloadListener());
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("belt_transforms"), new BeltTransformResourceReloadListener());
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(id("item_transforms"), new ItemTransformResourceReloadListener());
 
 		PayloadTypeRegistry.serverboundPlay().register(BackslotPacketPayload.ID, BackslotPacketPayload.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(BeltslotPacketPayload.ID, BeltslotPacketPayload.CODEC);
 		PayloadTypeRegistry.serverboundPlay().register(SlotCreativeClientPacketPayload.ID, SlotCreativeClientPacketPayload.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(SlotClientPacketPayload.ID, SlotClientPacketPayload.CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(SoundPacketPayload.ID, SoundPacketPayload.CODEC);
 
         BackSlotServerPacket.registerServerPacket();
-		BeltSlotServerPacket.registerServerPacket();
 		SlotCreativeClientPacket.registerClientPacket();
 
 		// Config

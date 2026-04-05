@@ -32,8 +32,8 @@ public abstract class ScreenHandlerMixin {
     @Inject(method = "doClick", at = @At("HEAD"))
     private void internalOnSlotClick(int slotIndex, int button, ContainerInput actionType, Player player, CallbackInfo ci) {
         Inventory playerInventory = player.getInventory();
-        if (actionType == ContainerInput.SWAP && (button == 41 || button == 42)) {
-            if (button == 41 && slotIndex == 46 || button == 42 && slotIndex == 47) return;
+        if (actionType == ContainerInput.SWAP && (button == 41)) {
+            if (button == 41 && slotIndex == 46 ) return;
             ItemStack itemStack5 = playerInventory.getItem(button);
             Slot slot = this.slots.get(slotIndex);
             ItemStack itemStack = slot.getItem();

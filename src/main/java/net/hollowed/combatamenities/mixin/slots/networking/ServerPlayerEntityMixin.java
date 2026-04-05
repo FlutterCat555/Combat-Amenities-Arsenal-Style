@@ -27,8 +27,6 @@ public abstract class ServerPlayerEntityMixin extends Player {
     @Unique
     ItemStack backSlotStack = ItemStack.EMPTY;
 
-    @Unique
-    ItemStack beltSlotStack = ItemStack.EMPTY;
 
     public ServerPlayerEntityMixin(Level world, GameProfile gameProfile) {
         super(world, gameProfile);
@@ -38,20 +36,11 @@ public abstract class ServerPlayerEntityMixin extends Player {
     private void tickMixin(CallbackInfo info) {
         if (!this.level().isClientSide()) {
             ItemStack currentBackSlotStack = this.getInventory().getItem(41);
-            ItemStack currentBeltSlotStack = this.getInventory().getItem(42);
 
             if (!ItemStack.isSameItem(backSlotStack, currentBackSlotStack)) {
                 backSlotStack = currentBackSlotStack.copy();
 
                 SlotClientPacketPayload payload = new SlotClientPacketPayload(this.getId(), 41, backSlotStack);
-                Collection<ServerPlayer> players = PlayerLookup.tracking(this.level(), this.blockPosition());
-                players.forEach(player -> ServerPlayNetworking.send(player, payload));
-            }
-
-            if (!ItemStack.isSameItem(beltSlotStack, currentBeltSlotStack)) {
-                beltSlotStack = currentBeltSlotStack.copy();
-
-                SlotClientPacketPayload payload = new SlotClientPacketPayload(this.getId(), 42, beltSlotStack);
                 Collection<ServerPlayer> players = PlayerLookup.tracking(this.level(), this.blockPosition());
                 players.forEach(player -> ServerPlayNetworking.send(player, payload));
             }

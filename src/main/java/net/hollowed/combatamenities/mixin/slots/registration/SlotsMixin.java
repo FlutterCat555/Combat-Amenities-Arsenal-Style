@@ -34,35 +34,11 @@ public abstract class SlotsMixin extends RecipeBookMenu {
         int xPos = 77;
         int yPos = 8;
 
-        int xPos1 = 77;
-        int yPos1 = 26;
 
         this.addSlot(new Slot(inventory, 41, xPos, yPos) {
             @Override
             public Identifier getNoItemIcon() {
                 return Identifier.withDefaultNamespace("backslot_overlay");
-            }
-
-            @Override
-            public @NotNull ItemStack remove(int amount) {
-                ItemStack stack = super.remove(amount);
-                if (stack.isEmpty()) {
-                    this.setByPlayer(ItemStack.EMPTY);
-                }
-                return stack;
-            }
-
-            @Override
-            public void setByPlayer(@NotNull ItemStack stack) {
-                playSound(owner, stack);
-                super.setByPlayer(stack);
-            }
-        });
-
-        this.addSlot(new Slot(inventory, 42, xPos1, yPos1) {
-            @Override
-            public Identifier getNoItemIcon() {
-                return Identifier.withDefaultNamespace("beltslot_overlay");
             }
 
             @Override

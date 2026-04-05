@@ -33,11 +33,6 @@ public abstract class HandledScreenMixin<T extends AbstractContainerMenu> {
                 ci.cancel();
                 return;
             }
-
-            if (CAKeyBindings.beltSlotBinding.matchesMouse(click)) {
-                this.slotClicked(this.hoveredSlot, this.hoveredSlot.index, 42, ContainerInput.SWAP);
-                ci.cancel();
-            }
         }
     }
 
@@ -48,11 +43,6 @@ public abstract class HandledScreenMixin<T extends AbstractContainerMenu> {
                 this.slotClicked(this.hoveredSlot, this.hoveredSlot.index, 41, ContainerInput.SWAP);
                 cir.setReturnValue(true);
                 return;
-            }
-
-            if (CAKeyBindings.beltSlotBinding.matches(keyInput)) {
-                this.slotClicked(this.hoveredSlot, this.hoveredSlot.index, 42, ContainerInput.SWAP);
-                cir.setReturnValue(true);
             }
         }
     }

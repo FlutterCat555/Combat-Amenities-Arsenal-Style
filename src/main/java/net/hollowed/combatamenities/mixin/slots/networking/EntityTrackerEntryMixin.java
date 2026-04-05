@@ -78,12 +78,9 @@ public class EntityTrackerEntryMixin {
     @Unique
     private void sendBackSlotUpdate(ServerPlayer recipient, ServerPlayer sourcePlayer) {
         ItemStack backSlotItem = sourcePlayer.getInventory().getItem(41);
-        ItemStack beltSlotItem = sourcePlayer.getInventory().getItem(42);
 
         ServerPlayNetworking.send(recipient,
                 new SlotClientPacketPayload(sourcePlayer.getId(), 41, backSlotItem.isEmpty() ? ItemStack.EMPTY : backSlotItem));
-        ServerPlayNetworking.send(recipient,
-                new SlotClientPacketPayload(sourcePlayer.getId(), 42, beltSlotItem.isEmpty() ? ItemStack.EMPTY : beltSlotItem));
     }
 
     @Unique

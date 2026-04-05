@@ -30,63 +30,20 @@ public abstract class HudRendererMixin {
 
     @Unique
     private static ItemStack lastBackSlotStack = ItemStack.EMPTY;
-    @Unique
-    private static ItemStack lastBeltSlotStack = ItemStack.EMPTY;
+
     @Unique
     private int backAnimationTicks = 0;
-    @Unique
-    private int beltAnimationTicks = 0;
 
     @Inject(method = "tick()V", at = @At("HEAD"))
     private void tick(CallbackInfo ci) {
         if (backAnimationTicks > 0) {
             backAnimationTicks--;
         }
-        if (beltAnimationTicks > 0) {
-            beltAnimationTicks--;
-        }
     }
 
     @Inject(method = "extractHotbarAndDecorations", at = @At("TAIL"))
     public void renderHotbar(GuiGraphicsExtractor context, DeltaTracker tickCounter, CallbackInfo ci) {
         renderBackSlot(context, tickCounter);
-        renderBeltSlot(context, tickCounter);
-    }
-
-    @Unique
-    private void renderBeltSlot(GuiGraphicsExtractor drawContext, DeltaTracker tickCounter) {
-        Player playerEntity = Minecraft.getInstance().player;
-        if (playerEntity != null) {
-            ItemStack beltSlotStack = playerEntity.getInventory().getItem(42);
-
-            if (!ItemStack.matches(beltSlotStack, lastBeltSlotStack) && beltAnimationTicks == 0) {
-                lastBeltSlotStack = beltSlotStack.copy();
-                if (beltSlotStack.getOrDefault(CAComponents.STRING_PROPERTY, "").equals("bob5")) {
-                    beltAnimationTicks = 5;
-                }
-            }
-
-            if (beltSlotStack.getOrDefault(CAComponents.STRING_PROPERTY, "").equals("bob5")) {
-                beltSlotStack.remove(CAComponents.STRING_PROPERTY);
-            }
-
-            if (!beltSlotStack.isEmpty()) {
-                final int x = getBeltX(drawContext);
-                int y = drawContext.guiHeight() - CAConfig.beltslotY - 4;
-
-                RenderSystem.assertOnRenderThread();
-                GlStateManager._enableBlend();
-
-                drawContext.blit(
-                        RenderPipelines.GUI_TEXTURED,
-                        WIDGETS_TEXTURE,
-                        x + 1, y - 19,
-                        0, 0, 22, 23, 29, 24
-                );
-
-                renderItem(drawContext, x + 4, y - 15, tickCounter, playerEntity, beltSlotStack, beltAnimationTicks);
-            }
-        }
     }
 
     @Unique
@@ -155,19 +112,6 @@ public abstract class HudRendererMixin {
             x = drawContext.guiWidth() / 2 - CAConfig.backslotX - 120;
         } else {
             x = drawContext.guiWidth() / 2 + CAConfig.backslotX + 97;
-        }
-        return x;
-    }
-
-    @Unique
-    private static int getBeltX(GuiGraphicsExtractor drawContext) {
-        boolean isLeftHanded = Minecraft.getInstance().options.mainHand().get().equals(HumanoidArm.LEFT);
-
-        int x;
-        if (isLeftHanded) {
-            x = drawContext.guiWidth() / 2 - CAConfig.beltslotX - 143;
-        } else {
-            x = drawContext.guiWidth() / 2 + CAConfig.beltslotX + 120;
         }
         return x;
     }
