@@ -36,7 +36,7 @@ public abstract class ModMenuMixin extends ObjectSelectionList.Entry<@NotNull Mo
     @Shadow public abstract int getYOffset();
 
     @Inject(
-            method = "renderContent",
+            method = "extractContent",
             at = @At("TAIL")
     )
     private void modifyModNameColor(

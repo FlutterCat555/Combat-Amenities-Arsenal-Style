@@ -7,6 +7,7 @@ import net.hollowed.combatamenities.index.CAKeyBindings;
 
 public class KeybindEventHandler {
     private static boolean wasBackSlotKeyPressed = false;
+    private static boolean wasSelectBackSlotKeyPressed = false;
     private static long lastKeyPressTime = 0;
     private static long lastKeyPressTime1 = 0;
 
@@ -16,6 +17,7 @@ public class KeybindEventHandler {
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             boolean isKeyPressed = CAKeyBindings.backSlotBinding.isDown();
+            boolean isSelectKeyPressed = CAKeyBindings.selectBackSlotBinding.isDown();
 
             if (isKeyPressed && !wasBackSlotKeyPressed && client.player != null) {
                 long currentTime = System.currentTimeMillis();
@@ -36,4 +38,5 @@ public class KeybindEventHandler {
             wasBackSlotKeyPressed = isKeyPressed;
         });
     }
+
 }

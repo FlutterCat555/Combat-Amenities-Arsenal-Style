@@ -11,6 +11,8 @@ public class CAKeyBindings {
     public static KeyMapping.Category CA = KeyMapping.Category.register(CombatAmenities.id("all"));
 
     public static KeyMapping backSlotBinding;
+    public static KeyMapping selectBackSlotBinding;
+
 
     public static void initialize() {
         registerKeyBindings();
@@ -21,6 +23,12 @@ public class CAKeyBindings {
                 "key.combatamenities.backslot",
                 InputConstants.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
+                CA
+        ));
+        selectBackSlotBinding = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+                "key.combatamenities.selectbackslot",
+                InputConstants.Type.KEYSYM,
+                GLFW.GLFW_KEY_G,
                 CA
         ));
     }

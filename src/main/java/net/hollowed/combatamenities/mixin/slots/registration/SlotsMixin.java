@@ -32,14 +32,14 @@ public abstract class SlotsMixin extends RecipeBookMenu {
     @Inject(method = "<init>(Lnet/minecraft/world/entity/player/Inventory;ZLnet/minecraft/world/entity/player/Player;)V", at = @At("RETURN"))
     private void addBackSlot(Inventory inventory, boolean onServer, Player owner, CallbackInfo ci) {
         int xPos = 77;
-        int yPos = 8;
+        int yPos = 43;
 
 
         this.addSlot(new Slot(inventory, 41, xPos, yPos) {
-            @Override
-            public Identifier getNoItemIcon() {
-                return Identifier.withDefaultNamespace("backslot_overlay");
-            }
+//            @Override
+//            public Identifier getNoItemIcon() {
+//                return Identifier.withDefaultNamespace("backslot_overlay");
+//            }
 
             @Override
             public @NotNull ItemStack remove(int amount) {
