@@ -1,3 +1,5 @@
+### This is a fork of combat amenities that makes it visually more similar to arsenal's ui (idk how else to phrase it.  it changes the slot pos in ui) & removes the beltslot
+all changes are in remove-beltslot (reminder to self)
 ![Title of the mod](https://cdn.modrinth.com/data/cached_images/f9d1ab74bd75035b0b3367cd28c41b68f89d201d.png)
 
 The majority of features are not available, and won't be, on 1.20.1, nor will issues for that version be fixed.
